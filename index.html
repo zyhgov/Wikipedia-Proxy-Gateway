@@ -43,51 +43,6 @@
     
 </head>
 <body class="min-h-screen flex flex-col bg-gray-900 text-white">
-  <!-- ✅ 升级维护顶部横幗 -->
-  <style>
-    @keyframes fadeInOut {
-      0% {
-        opacity: 0;
-      }
-      10% {
-        opacity: 1;
-      }
-      85% {
-        opacity: 1;
-      }
-      100% {
-        opacity: 0;
-      }
-    }
-    
-    #maintenance-banner {
-      background: linear-gradient(90deg, #ca8a04, #d97706);
-      min-height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    
-    .banner-text {
-      animation: fadeInOut 6s ease-in-out;
-      font-size: 16px;
-      letter-spacing: 0.5px;
-      padding: 0 20px;
-      text-align: center;
-      max-width: 90%;
-    }
-
-    @media (max-width: 768px) {
-      .banner-text {
-        font-size: 14px;
-        animation: fadeInOut 7s ease-in-out;
-      }
-    }
-  </style>
-  <div id="maintenance-banner" class="w-full text-white py-4 font-semibold shadow-lg border-b-2 border-yellow-500">
-    <span id="banner-text" class="banner-text">🔧 系统正在升级维护，服务暂时不可用，敬请谅解！</span>
-  </div>
-
   <header class="py-6 border-b border-gray-800">
     <div class="container mx-auto px-4 text-center">
       <img src="/logo.png" alt="中文维基百科Logo" class="h-16 mx-auto mb-4" />

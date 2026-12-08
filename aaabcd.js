@@ -1,34 +1,3 @@
-// ========== 维护横幗循环展示 ==========
-const bannerMessages = [
-  '系统正在升级维护，服务暂时不可用，敬请谅解！',
-  '我们的 Cloudflare Worker 免费服务已达到请求上限，现在进行系统升级以优化性能。',
-  '升级完成后，您将获得更快更稳定的访问体验。',
-  '想及时了解恢复时间？欢迎加入 UNHub Wikipedia QQ 交流群：2158058819',
-  '感谢您的耐心等待与支持！'
-];
-
-let currentMessageIndex = 0;
-
-const bannerTextElement = document.getElementById('banner-text');
-
-function updateBannerText() {
-  if (bannerTextElement) {
-    // 移除旧的动画类
-    bannerTextElement.style.animation = 'none';
-    // 重新触发重排以重启动画
-    void bannerTextElement.offsetHeight;
-    bannerTextElement.textContent = bannerMessages[currentMessageIndex];
-    bannerTextElement.style.animation = 'fadeInOut 6s ease-in-out';
-    
-    // 移动到下一条消息
-    currentMessageIndex = (currentMessageIndex + 1) % bannerMessages.length;
-  }
-}
-
-// 初始化并每6秒更新一次
-updateBannerText();
-setInterval(updateBannerText, 6000);
-
 // ========== 系统维护标志 ==========
 // 设置为 true 时显示维护弹窗，false 时恢复法律声明弹窗
 let isUnderMaintenance = false;
@@ -119,12 +88,6 @@ function closeDisclaimerModal() {
 window.resumeService = function() {
   isUnderMaintenance = false;
   
-  // 隐藏维护横幗
-  const maintenanceBanner = document.getElementById('maintenance-banner');
-  if (maintenanceBanner) {
-    maintenanceBanner.style.display = 'none';
-  }
-  
   // 隐藏维护弹窗
   maintenanceModalBackdrop.classList.add('hidden');
   
@@ -148,12 +111,6 @@ window.resumeService = function() {
 // 调用此函数来启用维护状态
 window.enableMaintenance = function() {
   isUnderMaintenance = true;
-  
-  // 显示维护横幗
-  const maintenanceBanner = document.getElementById('maintenance-banner');
-  if (maintenanceBanner) {
-    maintenanceBanner.style.display = 'block';
-  }
   
   // 显示维护弹窗
   openMaintenanceModal();
