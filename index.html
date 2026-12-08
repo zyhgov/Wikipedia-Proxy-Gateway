@@ -30,10 +30,6 @@
     
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="/style.css">
-    <!-- Canvas Confetti 库 -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.0/dist/confetti.browser.min.js"></script>
-	  <!-- Turnstile 验证 SDK -->
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <!-- Clarity tracking code for https://wikipedia.zyhorg.cn/ -->
 <script>
     (function(c,l,a,r,i,t,y){
@@ -90,14 +86,6 @@
   </style>
   <div id="maintenance-banner" class="w-full text-white py-4 font-semibold shadow-lg border-b-2 border-yellow-500">
     <span id="banner-text" class="banner-text">🔧 系统正在升级维护，服务暂时不可用，敬请谅解！</span>
-  </div>
-
-  <!-- ✅ 维基百科25周年纪念横幅 -->
-  <div id="anniversary-banner" class="w-full bg-gradient-to-r from-blue-600 to-blue-800 text-white py-4 px-4 shadow-lg border-b-2 border-blue-400 cursor-pointer hover:from-blue-500 hover:to-blue-700 transition-all duration-300" onmouseover="triggerConfetti()" onclick="triggerConfetti()">
-    <div class="container mx-auto flex items-center justify-center gap-4">
-      <img src="https://cf-r2.zyhorg.ac.cn/images/1768459490950-abnbe7-zhwiki-25.svg" alt="维基百科25周年纪念" class="h-12 object-contain">
-      <span class="text-3xl font-bold">Wikipedia维基百科 共庆25周年</span>
-    </div>
   </div>
 
   <header class="py-6 border-b border-gray-800">
@@ -348,7 +336,7 @@
   </div>
 </div>
   <!-- ✅ 弹窗 2：点击“立即访问”后弹出（法律声明） -->
-<!-- 法律与使用免责声明 + Turnstile 验证弹窗 -->
+<!-- 法律与使用免责声明弹窗 -->
 <div id="disclaimer-modal-backdrop" class="fixed inset-0 bg-black bg-opacity-70 backdrop-blur-sm z-50 flex items-center justify-center hidden" onclick="closeDisclaimerModal()">
   <div class="bg-gray-800/90 backdrop-blur-xl p-6 md:p-8 rounded-2xl shadow-2xl w-full max-w-md mx-4 relative" onclick="event.stopPropagation()">
     <h2 class="text-2xl font-bold text-white mb-4 text-center">法律与使用免责声明</h2>
@@ -375,17 +363,10 @@
       />
     </div>
 
-    <!-- Turnstile 验证区域（初始隐藏） -->
-    <div id="turnstile-container" class="mb-5 hidden">
-      <div class="text-sm text-gray-400 mb-2">请完成人机验证：</div>
-      <!-- Turnstile 将在此处渲染 -->
-      <div id="cf-turnstile" class="flex justify-center"></div>
-    </div>
-
     <!-- 按钮组 -->
     <div class="flex justify-between">
       <button onclick="closeDisclaimerModal()" class="px-4 py-2 text-gray-400 hover:text-white transition-colors">取消</button>
-      <button id="confirm-btn" disabled onclick="showTurnstile()" class="px-6 py-2 bg-blue-600 hover:bg-blue-500 text-white font-medium rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+      <button id="confirm-btn" disabled onclick="proceedToWikipedia()" class="px-6 py-2 bg-blue-600 hover:bg-blue-500 text-white font-medium rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
         继续访问
       </button>
     </div>

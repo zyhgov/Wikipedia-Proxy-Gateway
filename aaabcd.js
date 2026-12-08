@@ -9,28 +9,6 @@ const bannerMessages = [
 
 let currentMessageIndex = 0;
 
-// ========== 彩带庆祝效果 ==========
-let confettiTimeout;
-
-function triggerConfetti() {
-  // 防止频繁触发
-  if (confettiTimeout) return;
-  
-  // 触发彩带效果
-  if (typeof confetti !== 'undefined') {
-    confetti({
-      particleCount: 150,
-      spread: 100,
-      origin: { y: 0.2 },
-      colors: ['#4f46e5', '#0891b2', '#06b6d4', '#0ea5e9', '#3b82f6']
-    });
-  }
-  
-  // 延迟后允许再次触发
-  confettiTimeout = setTimeout(() => {
-    confettiTimeout = null;
-  }, 800);
-}
 const bannerTextElement = document.getElementById('banner-text');
 
 function updateBannerText() {
@@ -103,15 +81,11 @@ window.addEventListener('load', () => {
   }, 1000);
 });
 
-// ========== 法律声明 + Turnstile 验证弹窗 ==========
+// ========== 法律声明弹窗 ==========
 const visitButton = document.getElementById('visit-btn');
 const disclaimerBackdrop = document.getElementById('disclaimer-modal-backdrop');
 const disclaimerInput = document.getElementById('disclaimer-input');
 const confirmButton = document.getElementById('confirm-btn');
-const turnstileContainer = document.getElementById('turnstile-container');
-
-// 你的 Turnstile Site Key
-const TURNSTILE_SITE_KEY = "0x4AAAAAACE3oo6ALuG1WHSf";
 
 visitButton.addEventListener('click', () => {
   // 如果系统在维护中，显示维护弹窗
@@ -127,38 +101,9 @@ disclaimerInput.addEventListener('input', () => {
   confirmButton.disabled = disclaimerInput.value.trim() !== '我明白法律风险，我自愿承担一切后果';
 });
 
-// 显示 Turnstile 验证器
-function showTurnstile() {
-  if (disclaimerInput.value.trim() !== '我明白法律风险，我自愿承担一切后果') return;
-
-  // 显示 Turnstile 容器
-  turnstileContainer.classList.remove('hidden');
-
-  // 渲染 Turnstile 验证器
-  turnstile.render('#cf-turnstile', {
-    sitekey: TURNSTILE_SITE_KEY,
-    theme: 'light',
-    callback: function(token) {
-      // 验证成功，执行跳转
-      proceedToWikipedia(token);
-    },
-    'error-callback': function(error) {
-      console.error("Turnstile 验证失败:", error);
-      alert("人机验证失败，请重试。");
-      // 可选：重置 Turnstile
-      turnstile.reset('#cf-turnstile');
-    }
-  });
-
-  // 隐藏“继续访问”按钮，避免重复点击
-  confirmButton.style.display = 'none';
-}
-
-// 执行跳转（带验证 Token）
-function proceedToWikipedia(token) {
-  // 这里你可以选择将 token 发送到后端进行二次验证（更安全）
-  // 但作为个人项目，前端验证通常已足够
-  window.open('https://wikipedia.unhub.dpdns.org/', '_blank');
+// 执行跳转
+function proceedToWikipedia() {
+  window.open('https://wikipedia.zyhorg.ac.cn/', '_blank');
   closeDisclaimerModal();
 }
 
@@ -167,11 +112,6 @@ function closeDisclaimerModal() {
   disclaimerInput.value = '';
   confirmButton.disabled = true;
   confirmButton.style.display = 'block'; // 重新显示按钮
-  turnstileContainer.classList.add('hidden'); // 隐藏验证器
-  // 重置 Turnstile
-  try {
-    turnstile.reset('#cf-turnstile');
-  } catch(e) {}
 }
 
 // ========== 系统维护控制函数 ==========
