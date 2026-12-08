@@ -104,6 +104,85 @@
   </header>
 
   <main class="flex-grow container mx-auto px-4 py-8">
+    <!-- 📢 更新公告 -->
+    <div class="max-w-5xl mx-auto mb-8 tech-border rounded-2xl bg-gray-900/60 backdrop-blur-xl border border-gray-700/50 shadow-xl overflow-hidden">
+      <button onclick="document.getElementById('update-announcement-body').classList.toggle('hidden');document.getElementById('announcement-arrow').classList.toggle('rotate-180');" class="w-full flex items-center justify-between px-6 md:px-8 py-5 text-left hover:bg-gray-800/40 transition-colors">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">📢</span>
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-white" style="font-family: 'OpenAISans-Semibold'">维基百科镜像服务更新说明（2026 年 12 月）</h2>
+            <p class="text-sm text-gray-400 mt-1">访问地址变更 · 邀请码注册 · 取消人机验证</p>
+          </div>
+        </div>
+        <svg id="announcement-arrow" class="w-6 h-6 text-gray-400 transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+        </svg>
+      </button>
+      <div id="update-announcement-body" class="hidden px-6 md:px-8 pb-8 space-y-6 text-sm md:text-base text-gray-300 leading-relaxed">
+
+        <section>
+          <h3 class="text-lg font-semibold text-blue-300 mb-2">🌐 一、访问地址变更</h3>
+          <ul class="list-disc list-inside space-y-1.5">
+            <li>入口站不变：<a href="https://wikipedia.zyhorg.cn/" target="_blank" class="text-blue-400 hover:text-blue-300 underline underline-offset-2">https://wikipedia.zyhorg.cn/</a></li>
+            <li>镜像服务的新地址：<a href="https://wikipedia.zyhorg.ac.cn/" target="_blank" class="text-blue-400 hover:text-blue-300 underline underline-offset-2">https://wikipedia.zyhorg.ac.cn/</a></li>
+            <li>旧地址停用：unhub.dpdns.org 下的地址（如 wikipedia-proxy.unhub.dpdns.org）快到期了，到期后会停用。在那之前访问旧地址，会自动跳转到新地址。</li>
+            <li>需要重新登录一次：换域名后，原来的登录状态不会保留。账号和数据都没有变，用原来的用户名或邮箱加密码登录即可。</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-lg font-semibold text-blue-300 mb-2">🎟️ 二、注册方式改为邀请码</h3>
+          <ul class="list-disc list-inside space-y-1.5">
+            <li>新用户注册不再需要邮箱验证，改为邀请码注册。</li>
+            <li>获取邀请码：① 加入 QQ 群 UNHub Wikipedia 交流群（群号 <strong class="text-white">2158058819</strong>）；② 进群后 @群主；③ 群主会私聊发给你一个 6 位邀请码（大写字母加数字）。</li>
+            <li>注册流程分两步：① 输入邀请码；② 填写用户名、邮箱、密码和访问目的。注册成功后会自动登录，不用再去邮箱点验证链接。</li>
+          </ul>
+          <p class="text-gray-400 mt-2">注意事项：</p>
+          <ul class="list-disc list-inside space-y-1 text-gray-400 pl-1">
+            <li>邀请码默认 7 天内有效，请尽快使用。</li>
+            <li>输入时不区分大小写，也可以直接粘贴。</li>
+            <li>同一网络下连续输错 10 次，会锁定 10 分钟。</li>
+            <li>邀请码只能自己用，请不要转发给别人。</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-lg font-semibold text-blue-300 mb-2">✅ 三、取消人机验证</h3>
+          <ul class="list-disc list-inside space-y-1.5">
+            <li>登录和注册时不再需要通过 Cloudflare 人机验证，打开页面就能直接操作，在国内访问也更快。</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-lg font-semibold text-blue-300 mb-2">🔑 四、忘记密码</h3>
+          <ul class="list-disc list-inside space-y-1.5">
+            <li>现在不能通过邮件找回密码。忘记密码的话，请在 QQ 群里联系群主，由群主帮你重置密码。</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-lg font-semibold text-blue-300 mb-2">🎨 五、登录和注册页面改版</h3>
+          <ul class="list-disc list-inside space-y-1.5">
+            <li>页面重新设计，风格更简洁。</li>
+            <li>电脑上是左右分栏，左边是表单，右边是背景图。</li>
+            <li>手机上是底部抽屉式的布局，操作更方便。</li>
+            <li>支持深色模式，会跟随系统自动切换。</li>
+            <li>邀请码改成 6 个格子输入。</li>
+            <li>注册页可以直接查看 QQ 群二维码，也可以一键复制群号。</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-lg font-semibold text-blue-300 mb-2">👤 六、老用户</h3>
+          <ul class="list-disc list-inside space-y-1.5">
+            <li>以前注册的账号都可以正常使用，不受这次改动影响。</li>
+            <li>以前注册了但没有完成邮箱验证的账号，现在也可以直接登录了。</li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+
     <div class="max-w-5xl mx-auto tech-border rounded-2xl p-8 bg-gradient-to-br from-gray-900/60 to-gray-800/40 backdrop-blur-xl shadow-2xl border border-gray-700/50 hover:shadow-blue-900/20 transition-all duration-500">
       <div class="flex flex-col lg:flex-row items-center justify-between gap-10">
         <div class="flex-1 space-y-8">
