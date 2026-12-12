@@ -66,7 +66,7 @@
           <span class="text-2xl">📢</span>
           <div>
             <h2 class="text-xl md:text-2xl font-bold text-white" style="font-family: 'OpenAISans-Semibold'">维基百科镜像服务更新说明（2026 年 12 月）</h2>
-            <p class="text-sm text-gray-400 mt-1">访问地址变更 · 邀请码注册 · 取消人机验证</p>
+            <p class="text-sm text-gray-400 mt-1">访问地址变更 · 邮箱注册 · 自助找回密码</p>
           </div>
         </div>
         <svg id="announcement-arrow" class="w-6 h-6 text-gray-400 transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -86,53 +86,88 @@
         </section>
 
         <section>
-          <h3 class="text-lg font-semibold text-blue-300 mb-2">🎟️ 二、注册方式改为邀请码</h3>
+          <h3 class="text-lg font-semibold text-blue-300 mb-2">📧 二、邮箱注册：不用再等邀请码</h3>
           <ul class="list-disc list-inside space-y-1.5">
-            <li>新用户注册不再需要邮箱验证，改为邀请码注册。</li>
-            <li>获取邀请码：① 加入 QQ 群 UNHub Wikipedia 交流群（群号 <strong class="text-white">2158058819</strong>）；② 进群后 @群主；③ 群主会私聊发给你一个 6 位邀请码（大写字母加数字）。</li>
-            <li>注册流程分两步：① 输入邀请码；② 填写用户名、邮箱、密码和访问目的。注册成功后会自动登录，不用再去邮箱点验证链接。</li>
+            <li>新用户不再需要邀请码，用常用邮箱就能自助完成注册。</li>
+            <li>注册流程：① 点击「注册新账号」；② 填写邮箱，页面完成安全验证后点击「获取验证码」；③ 输入邮件中收到的 6 位数字验证码（10 分钟内有效）；④ 设置用户名、密码，填写访问目的，注册成功后会自动登录。</li>
           </ul>
           <p class="text-gray-400 mt-2">注意事项：</p>
           <ul class="list-disc list-inside space-y-1 text-gray-400 pl-1">
-            <li>邀请码默认 7 天内有效，请尽快使用。</li>
-            <li>输入时不区分大小写，也可以直接粘贴。</li>
-            <li>同一网络下连续输错 10 次，会锁定 10 分钟。</li>
-            <li>邀请码只能自己用，请不要转发给别人。</li>
+            <li>收不到验证码请先查看垃圾邮件箱；同一个邮箱 60 秒后可以重新获取。</li>
+            <li>只接受下方列表中的邮箱后缀，填写列表外的后缀时，「获取验证码」按钮会变灰并提示原因。</li>
+            <li>一个邮箱只能注册一个账号；Gmail 地址中带「.」或「+」的写法会被当成同一个邮箱。</li>
+            <li>QQ 邮箱请使用 QQ 号邮箱（如 12345678@qq.com）或正常的英文邮箱名，带连字符、过长数字串等明显不正常的地址无法使用。</li>
           </ul>
         </section>
 
         <section>
-          <h3 class="text-lg font-semibold text-blue-300 mb-2">✅ 三、取消人机验证</h3>
+          <h3 class="text-lg font-semibold text-blue-300 mb-2">📮 三、支持的邮箱后缀</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs md:text-sm border border-gray-700/60 rounded-lg overflow-hidden">
+              <thead class="bg-gray-800/70 text-gray-200">
+                <tr>
+                  <th class="px-3 py-2 font-semibold whitespace-nowrap">服务商</th>
+                  <th class="px-3 py-2 font-semibold">支持的后缀</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-700/60">
+                <tr><td class="px-3 py-2 whitespace-nowrap">腾讯</td><td class="px-3 py-2">@qq.com　@vip.qq.com　@foxmail.com</td></tr>
+                <tr><td class="px-3 py-2 whitespace-nowrap">网易</td><td class="px-3 py-2">@163.com　@126.com　@yeah.net　@188.com　@vip.163.com　@vip.126.com</td></tr>
+                <tr><td class="px-3 py-2 whitespace-nowrap">新浪 / 搜狐 / 阿里</td><td class="px-3 py-2">@sina.com　@sina.cn　@vip.sina.com　@sohu.com　@aliyun.com</td></tr>
+                <tr><td class="px-3 py-2 whitespace-nowrap">其他</td><td class="px-3 py-2">@88.com　@email.cn</td></tr>
+                <tr><td class="px-3 py-2 whitespace-nowrap">运营商</td><td class="px-3 py-2">@139.com（移动）　@wo.cn（联通）　@189.cn（电信）</td></tr>
+                <tr><td class="px-3 py-2 whitespace-nowrap">Google</td><td class="px-3 py-2">@gmail.com　@googlemail.com</td></tr>
+                <tr><td class="px-3 py-2 whitespace-nowrap">Microsoft</td><td class="px-3 py-2">@outlook.com　@hotmail.com　@live.com　@msn.com</td></tr>
+                <tr><td class="px-3 py-2 whitespace-nowrap">Apple</td><td class="px-3 py-2">@icloud.com　@me.com　@mac.com</td></tr>
+                <tr><td class="px-3 py-2 whitespace-nowrap">Yahoo</td><td class="px-3 py-2">@yahoo.com　@yahoo.co.jp　@yahoo.com.hk　@yahoo.com.tw</td></tr>
+                <tr><td class="px-3 py-2 whitespace-nowrap">Proton</td><td class="px-3 py-2">@protonmail.com　@proton.me　@pm.me</td></tr>
+                <tr><td class="px-3 py-2 whitespace-nowrap">教育邮箱</td><td class="px-3 py-2">以 .edu 或 .edu.国家/地区代码 结尾，如 @xx.edu、@pku.edu.cn、@xx.edu.hk</td></tr>
+                <tr><td class="px-3 py-2 whitespace-nowrap">官方邮箱</td><td class="px-3 py-2">@zyhorg.cn、@zyhorg.ac.cn、@feelindog.cn 及其子域名</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h3 class="text-lg font-semibold text-blue-300 mb-2">🔑 四、自助找回密码</h3>
           <ul class="list-disc list-inside space-y-1.5">
-            <li>登录和注册时不再需要通过 Cloudflare 人机验证，打开页面就能直接操作，在国内访问也更快。</li>
+            <li>登录页新增「忘记密码？」入口：填写注册时使用的邮箱并获取验证码，输入验证码后设置新密码即可。</li>
+            <li>重置成功后，该账号在所有设备上的登录都会退出，用新密码重新登录即可。</li>
+            <li>注册邮箱后缀不在上面列表中的老账号（如部分早期注册的账号）无法自助找回，请在 QQ 群联系管理员重置密码。</li>
           </ul>
         </section>
 
         <section>
-          <h3 class="text-lg font-semibold text-blue-300 mb-2">🔑 四、忘记密码</h3>
+          <h3 class="text-lg font-semibold text-blue-300 mb-2">🆕 五、近期其他更新</h3>
           <ul class="list-disc list-inside space-y-1.5">
-            <li>现在不能通过邮件找回密码。忘记密码的话，请在 QQ 群里联系群主，由群主帮你重置密码。</li>
+            <li><strong class="text-white">安全验证更顺滑</strong>：获取验证码时的安全验证换成了自己部署的方案，页面一打开就在后台自动完成，多数情况下 1 秒内通过，不用点选图片，国内访问也更稳定。</li>
+            <li><strong class="text-white">登录注册页面重新设计</strong>：电脑上是左右分栏，手机上是从底部弹出的面板，单手就能操作；支持深色模式并跟随系统自动切换；使用系统字体，加载更快；手机上的输入框和按钮也调大了。</li>
+            <li><strong class="text-white">手机端浏览优化</strong>：手机默认显示维基百科移动版界面，修复了之前手机上显示成电脑版的问题；可在账号菜单里随时切换桌面版 / 移动版；修复了部分手机上页面样式加载不全、刷新后偶尔报错的问题。</li>
+            <li><strong class="text-white">账号面板</strong>：登录后页面角落会出现一个账号按钮，可查看账号信息、修改密码、退出登录；按钮可以拖动到任意位置，手机上松手后会自动贴到屏幕边缘；面板里有管理员的联系方式。</li>
+            <li><strong class="text-white">首次进入更快</strong>：新用户第一次登录后会先看到一个带进度条的过渡页，同时在后台预先加载页面，进入首页时基本是秒开。</li>
+            <li><strong class="text-white">账号安全加强</strong>：密码换成了更安全的加密方式，老用户无需任何操作，下次登录时会自动升级；增加了登录、验证码的错误次数限制等多项防护，防止账号被暴力破解或批量注册。</li>
           </ul>
         </section>
 
         <section>
-          <h3 class="text-lg font-semibold text-blue-300 mb-2">🎨 五、登录和注册页面改版</h3>
+          <h3 class="text-lg font-semibold text-blue-300 mb-2">👤 六、老用户须知</h3>
           <ul class="list-disc list-inside space-y-1.5">
-            <li>页面重新设计，风格更简洁。</li>
-            <li>电脑上是左右分栏，左边是表单，右边是背景图。</li>
-            <li>手机上是底部抽屉式的布局，操作更方便。</li>
-            <li>支持深色模式，会跟随系统自动切换。</li>
-            <li>邀请码改成 6 个格子输入。</li>
-            <li>注册页可以直接查看 QQ 群二维码，也可以一键复制群号。</li>
+            <li>以前注册的账号都可以正常登录，不受这次更新影响。</li>
+            <li>没有绑定上述邮箱的老账号也能正常使用，只是没法使用自助找回密码，需要的话请联系管理员。</li>
           </ul>
         </section>
 
         <section>
-          <h3 class="text-lg font-semibold text-blue-300 mb-2">👤 六、老用户</h3>
+          <h3 class="text-lg font-semibold text-blue-300 mb-2">💬 七、联系我们</h3>
           <ul class="list-disc list-inside space-y-1.5">
-            <li>以前注册的账号都可以正常使用，不受这次改动影响。</li>
-            <li>以前注册了但没有完成邮箱验证的账号，现在也可以直接登录了。</li>
+            <li>官方入口：<a href="https://wikipedia.zyhorg.cn/" target="_blank" class="text-blue-400 hover:text-blue-300 underline underline-offset-2">https://wikipedia.zyhorg.cn/</a></li>
+            <li>QQ 交流群：<strong class="text-white">2158058819</strong></li>
+            <li>邮箱：<a href="mailto:info@zyhorg.cn" class="text-blue-400 hover:text-blue-300 underline underline-offset-2">info@zyhorg.cn</a></li>
+            <li>本服务全程免费，只接受自愿赞助。谨防诈骗，凡是以本服务名义收费的都不是我们。</li>
           </ul>
+          <p class="mt-3">
+            <a href="https://feelindog.cn/news/wikipedia-mirror-email-registration-update" target="_blank" class="text-blue-400 hover:text-blue-300 underline underline-offset-2">查看完整公告原文 →</a>
+          </p>
         </section>
 
       </div>
